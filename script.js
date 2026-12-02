@@ -28,6 +28,21 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   revealObs.observe(el);
 });
 
+// ===== Dashboard chart: animate on entry, reset on exit =====
+const dashboardCharts = document.querySelectorAll('.d-chart');
+
+const chartObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-animated');
+    } else {
+      entry.target.classList.remove('is-animated');
+    }
+  });
+}, { threshold: 0.35 });
+
+dashboardCharts.forEach(chart => chartObserver.observe(chart));
+
 // ===== Counter animation =====
 function runCounter(el) {
   const to = +el.dataset.to;
@@ -56,3 +71,38 @@ form.addEventListener('submit', (e) => {
   form.reset();
   setTimeout(() => (formMsg.textContent = ''), 4000);
 });
+
+
+// ===== Digital Product Store modal (only the marked project card) =====
+(() => {
+  const storeModal = document.getElementById('digitalStoreModal');
+  const storeOpen = document.querySelector('[data-open-store]');
+  if (!storeModal || !storeOpen) return;
+
+  const closeButtons = storeModal.querySelectorAll('[data-close-store]');
+  let lastFocusedElement = null;
+
+  function openStoreModal() {
+    lastFocusedElement = document.activeElement;
+    storeModal.classList.add('is-open');
+    storeModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('store-modal-open');
+    const closeButton = storeModal.querySelector('.store-modal-close');
+    if (closeButton) closeButton.focus();
+  }
+
+  function closeStoreModal() {
+    storeModal.classList.remove('is-open');
+    storeModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('store-modal-open');
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }
+
+  storeOpen.addEventListener('click', openStoreModal);
+  closeButtons.forEach(button => button.addEventListener('click', closeStoreModal));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && storeModal.classList.contains('is-open')) {
+      closeStoreModal();
+    }
+  });
+})();
