@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Projects | Dev Ariyan</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#090b10;
+  color:#fff;
+  min-height:100vh;
+  padding:45px 20px;
+}
+.container{max-width:900px;margin:auto}
+.back{
+  color:#ff791c;text-decoration:none;
+  font-size:14px;font-weight:bold;
+}
+h1{font-size:38px;margin:35px 0 10px}
+h1 span{color:#ff791c}
+.sub{color:#999;margin-bottom:35px;line-height:1.6}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{
+  background:#11151e;
+  border:1px solid #34303a;
+  border-radius:15px;
+  padding:28px;
+  transition:.3s;
+}
+.card:hover{
+  border-color:#ff791c;
+  transform:translateY(-5px);
+}
+.number{color:#ff791c;font-size:13px;font-weight:bold}
+h2{font-size:23px;margin:18px 0 12px}
+.desc{color:#aaa;line-height:1.7;font-size:14px;min-height:70px}
+.open{
+  display:inline-block;
+  margin-top:25px;
+  padding:13px 18px;
+  background:#ff791c;
+  color:#090b10;
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:bold;
+  font-size:13px;
+}
+.open:hover{background:#fff}
+footer{margin-top:55px;color:#777;font-size:13px}
+@media(max-width:600px){
+  .projects{grid-template-columns:1fr}
+  h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="back" href="../">← BACK TO PORTFOLIO</a>
+
+<h1>MY <span>PROJECTS</span></h1>
+<p class="sub">Explore my work and interactive web experiences.</p>
+
+<div class="projects">
+
+<div class="card">
+  <span class="number">PROJECT 01 / WEB DESIGN</span>
+  <h2>Landing Page</h2>
+  <p class="desc">
+    A modern and responsive landing page with an attractive user interface.
+  </p>
+  <a class="open" href="landing-page/">OPEN PROJECT →</a>
+</div>
+
+<div class="card">
+  <span class="number">PROJECT 02 / WEB APP</span>
+  <h2>Wardrobe Rail</h2>
+  <p class="desc">
+    An interactive digital wardrobe to explore clothing collections.
+  </p>
+  <a class="open" href="wardrobe-rail/">OPEN PROJECT →</a>
+</div>
+
+</div>
+
+<footer>© 2026 Dev Ariyan. All rights reserved.</footer>
+
+</div>
+</body>
+</html>
